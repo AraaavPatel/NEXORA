@@ -1,0 +1,100 @@
+rules_version = '2';
+// NEXORA Firestore security rules.
+// Paste into Firebase Console > Firestore Database > Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function userDoc() { return get(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function hasProfile() { return signedIn() && exists(/databases/$(database)/documents/users/$(request.auth.uid)); }
+    function approved() { return hasProfile() && userDoc().data.approval == 'approved' && userDoc().data.active == true; }
+    function role() { return userDoc().data.role; }
+    function isAdmin() { return approved() && role() == 'admin'; }
+    function isFaculty() { return approved() && role() == 'faculty'; }
+    function isStudent() { return approved() && role() == 'student'; }
+    function setupDone() { return exists(/databases/$(database)/documents/meta/setup); }
+    function mine(field) { return resource.data[field] == request.auth.uid; }
+    function willBeMine(field) { return request.resource.data[field] == request.auth.uid; }
+    // Admin's "Load more demo data" may add past lectures; every such document carries demo == true.
+    function demoByAdmin() { return isAdmin() && request.resource.data.demo == true; }
+    // Admin may refresh copied names when a person, subject or class is renamed.
+    function onlyNames(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+
+    // First-time setup marker (readable by anyone so the app knows whether to offer setup)
+    match /meta/{doc} {
+      allow read: if true;
+      allow create: if isAdmin() && (!setupDone() || doc == 'demo');
+    }
+
+    match /users/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || (approved() && role() in ['admin', 'faculty']));
+      // Self-registration (pending), or the very first admin during setup, or any admin.
+      allow create: if (signedIn() && request.auth.uid == uid && (
+                          (request.resource.data.approval == 'pending' && request.resource.data.active == false
+                            && request.resource.data.role in ['student', 'faculty'])
+                          || (!setupDone() && request.resource.data.role == 'admin')))
+                    || isAdmin();
+      allow update: if isAdmin()
+                    || (request.auth.uid == uid && approved()
+                        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastLoginAt']));
+      allow delete: if isAdmin();
+    }
+
+    // Departments and classes are readable before sign-in so the registration form can list them.
+    match /departments/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /classes/{id}     { allow read: if true; allow write: if isAdmin(); }
+    match /subjects/{id}    { allow read: if approved(); allow write: if isAdmin(); }
+    match /allocations/{id} { allow read: if approved(); allow write: if isAdmin(); }
+    match /timetables/{id}  { allow read: if approved(); allow write: if isAdmin(); }
+    match /settings/{id}    { allow read: if approved(); allow write: if isAdmin(); }
+
+    match /sessions/{id} {
+      allow read: if approved();
+      allow create: if (isFaculty() && willBeMine('facultyUid')) || demoByAdmin();
+      allow update: if (isFaculty() && mine('facultyUid') && willBeMine('facultyUid'))
+                    || (isAdmin() && onlyNames(['facultyName', 'subjectName', 'subjectCode', 'classLabel']));
+    }
+
+    // The QR/Bluetooth secret of each session: only its faculty can read it.
+    match /sessionSecrets/{id} {
+      allow read: if isFaculty() && mine('facultyUid');
+      allow create: if isFaculty() && willBeMine('facultyUid');
+    }
+
+    // Student scans: one per student per session (document id = sessionId_studentUid).
+    match /scans/{id} {
+      allow update: if isAdmin() && onlyNames(['studentName', 'enrollmentNo']);
+      allow create: if isStudent() && willBeMine('studentUid')
+                    && id == request.resource.data.sessionId + '_' + request.auth.uid
+                    && request.resource.data.status == 'pending';
+      allow read: if approved() && (mine('studentUid') || mine('facultyUid') || isAdmin());
+      allow update: if isFaculty() && mine('facultyUid') && willBeMine('facultyUid');
+    }
+
+    // Attendance records are written only by the lecture's faculty (after verifying a scan, or manually).
+    match /records/{id} {
+      allow read: if approved() && (mine('studentUid') || mine('facultyUid') || isAdmin());
+      allow create, update: if isFaculty() && willBeMine('facultyUid');
+      allow create: if demoByAdmin();
+    }
+
+    match /flags/{id} {
+      allow update: if isAdmin() && onlyNames(['studentName', 'enrollmentNo']);
+      allow read: if approved() && (mine('studentUid') || mine('facultyUid') || isAdmin());
+      allow create, update: if isFaculty() && willBeMine('facultyUid');
+      allow create: if demoByAdmin();
+    }
+
+    match /corrections/{id} {
+      allow update: if isAdmin() && onlyNames(['studentName', 'enrollmentNo']);
+      allow read: if approved() && (mine('studentUid') || mine('facultyUid') || isAdmin());
+      allow create: if (isStudent() && willBeMine('studentUid') && request.resource.data.status == 'pending') || demoByAdmin();
+      allow update: if isFaculty() && mine('facultyUid') && willBeMine('facultyUid');
+    }
+
+    match /audit/{id} {
+      allow create: if signedIn();
+      allow read: if isAdmin();
+    }
+  }
+}

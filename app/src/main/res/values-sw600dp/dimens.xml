@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tablets and large phones in landscape: more breathing room. -->
+<resources>
+    <dimen name="nx_page_pad">28dp</dimen>
+    <dimen name="nx_hero_pad">32dp</dimen>
+    <dimen name="nx_hero_top">32dp</dimen>
+    <dimen name="nx_title_size">38sp</dimen>
+    <dimen name="nx_avatar">64dp</dimen>
+    <dimen name="nx_nav_height">68dp</dimen>
+    <dimen name="nx_nav_side">120dp</dimen>
+    <dimen name="nx_nav_space">112dp</dimen>
+</resources>

@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/nav_1" android:icon="@drawable/ic_home" android:title="@string/tab_overview" />
+    <item android:id="@+id/nav_2" android:icon="@drawable/ic_group" android:title="@string/tab_people" />
+    <item android:id="@+id/nav_3" android:icon="@drawable/ic_school" android:title="@string/tab_academics" />
+    <item android:id="@+id/nav_4" android:icon="@drawable/ic_tune" android:title="@string/tab_control" />
+    <item android:id="@+id/nav_5" android:icon="@drawable/ic_person" android:title="@string/tab_profile" />
+</menu>

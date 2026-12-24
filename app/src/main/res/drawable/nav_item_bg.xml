@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Selected tab: a soft round halo behind the icon and a small dot under it. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true">
+        <layer-list>
+            <item android:width="42dp" android:height="40dp" android:gravity="center">
+                <shape android:shape="oval"><solid android:color="?attr/nxAccentSoft" /></shape>
+            </item>
+            <item android:width="5dp" android:height="5dp" android:gravity="bottom|center_horizontal" android:bottom="4dp">
+                <shape android:shape="oval"><solid android:color="?attr/nxBentoInk" /></shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

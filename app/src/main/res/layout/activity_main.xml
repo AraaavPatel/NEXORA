@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pages fill the screen and scroll under a floating, icon-only bar. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/nav"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/nx_nav_height"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="@dimen/nx_nav_side"
+        android:layout_marginEnd="@dimen/nx_nav_side"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/nav_bar_bg"
+        android:elevation="8dp"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemBackground="@drawable/nav_item_bg"
+        app:itemIconSize="24dp"
+        app:itemIconTint="@color/nav_item"
+        app:itemRippleColor="@android:color/transparent"
+        app:labelVisibilityMode="unlabeled" />
+</FrameLayout>

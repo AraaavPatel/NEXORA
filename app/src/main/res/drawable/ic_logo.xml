@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The NEXORA N logo for use inside the app (same artwork as the launcher icon). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="64" android:viewportHeight="64">
+    <path android:fillColor="#031927" android:pathData="M32,0a32,32 0,1 1,0 64a32,32 0,1 1,0 -64z" />
+    <path android:fillColor="#9DD1F1" android:pathData="M15.75,17.0 L21.38,17.0 L21.38,47.0 L15.75,47.0ZM42.62,17.0 L48.25,17.0 L48.25,47.0 L42.62,47.0ZM15.75,17.0 L23.25,17.0 L48.25,47.0 L40.75,47.0ZM15.75,17.0 L13.12,17.0 L15.75,19.38ZM15.75,47.0 L13.12,47.0 L15.75,44.62ZM21.38,47.0 L24.0,47.0 L21.38,44.62ZM42.62,17.0 L40.0,17.0 L42.62,19.38ZM48.25,17.0 L50.88,17.0 L48.25,19.38ZM48.25,47.0 L50.88,47.0 L48.25,44.62Z" />
+</vector>

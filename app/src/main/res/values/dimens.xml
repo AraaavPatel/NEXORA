@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Phone sizes. Tablet sizes are in values-sw600dp/dimens.xml -->
+<resources>
+    <dimen name="nx_page_pad">18dp</dimen>
+    <dimen name="nx_hero_pad">22dp</dimen>
+    <dimen name="nx_hero_top">20dp</dimen>
+    <dimen name="nx_title_size">32sp</dimen>
+    <dimen name="nx_avatar">54dp</dimen>
+    <dimen name="nx_nav_height">64dp</dimen>
+    <dimen name="nx_nav_side">40dp</dimen>
+    <dimen name="nx_nav_space">104dp</dimen>
+</resources>

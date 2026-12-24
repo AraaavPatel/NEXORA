@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">NEXORA</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_scan">Scan</string>
+    <string name="tab_history">History</string>
+    <string name="tab_requests">Requests</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_today">Today</string>
+    <string name="tab_sessions">Sessions</string>
+    <string name="tab_review">Review</string>
+    <string name="tab_overview">Overview</string>
+    <string name="tab_people">People</string>
+    <string name="tab_academics">Academics</string>
+    <string name="tab_control">Control</string>
+</resources>

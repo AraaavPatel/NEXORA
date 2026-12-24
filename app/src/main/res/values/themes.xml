@@ -1,0 +1,228 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Shared base: soft gradient background, glassy cards, bento grid -->
+    <style name="Theme.Nexora.Base" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Rounded, friendly font everywhere -->
+        <item name="android:fontFamily">@font/quicksand</item>
+        <item name="fontFamily">@font/quicksand</item>
+        <item name="colorPrimary">?attr/nxAccent</item>
+        <item name="colorPrimaryVariant">?attr/nxTileBlue</item>
+        <item name="colorOnPrimary">?attr/nxOnAccent</item>
+        <item name="colorSecondary">?attr/nxTileBlue</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="colorSurface">?attr/nxSurface</item>
+        <item name="colorOnSurface">?attr/nxText</item>
+        <item name="android:colorBackground">?attr/nxBg</item>
+        <item name="android:windowBackground">?attr/nxBg</item>
+        <item name="android:statusBarColor">?attr/nxHeroStart</item>
+        <item name="android:navigationBarColor">?attr/nxBg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:textColorPrimary">@color/nx_text</item>
+        <item name="android:textColorSecondary">@color/nx_muted</item>
+        <item name="android:textColorHint">@color/nx_muted</item>
+        <!-- Rounded shapes everywhere: buttons, dialogs, bottom sheets -->
+        <item name="shapeAppearanceSmallComponent">@style/Nx.Shape.Small</item>
+        <item name="shapeAppearanceMediumComponent">@style/Nx.Shape.Medium</item>
+        <item name="shapeAppearanceLargeComponent">@style/Nx.Shape.Large</item>
+        <item name="materialButtonOutlinedStyle">@style/Nx.ToggleButton</item>
+        <item name="android:windowAnimationStyle">@style/Nx.WindowAnimation</item>
+        <!-- Keep content below the status bar on Android 15+ -->
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+
+    <!-- Holst: calm blues -->
+    <style name="Theme.Nexora.Holst" parent="Theme.Nexora.Base">
+        <item name="nxBg">#F3F8FD</item>
+        <item name="nxSurface">#FFFFFF</item>
+        <item name="nxSurfaceHi">#FFFFFF</item>
+        <item name="nxHighlight">#00FFFFFF</item>
+        <item name="nxShadow">#1F223A5E</item>
+        <item name="nxShadowSoft">#14223A5E</item>
+        <item name="nxInsetTop">#EAF2FA</item>
+        <item name="nxInsetBottom">#F3F8FD</item>
+        <item name="nxText">#1A2C47</item>
+        <item name="nxMuted">#5C7391</item>
+        <item name="nxAccent">#223A5E</item>
+        <item name="nxOnAccent">#F3F8FD</item>
+        <item name="nxAccentSoft">#D0E1F2</item>
+        <item name="nxDanger">#C9553F</item>
+        <item name="nxSuccess">#3E8E6B</item>
+        <item name="nxWarning">#C2913A</item>
+        <item name="nxHeroStart">#D7E7F6</item>
+        <item name="nxHeroEnd">#D7E7F6</item>
+        <item name="nxHeroBlobA">#00FFFFFF</item>
+        <item name="nxHeroBlobB">#00FFFFFF</item>
+        <item name="nxOnHero">#1A2C47</item>
+        <item name="nxOnHeroMuted">#5C7391</item>
+        <item name="nxTileInk">#223A5E</item>
+        <item name="nxTileBlue">#4D79A8</item>
+        <item name="nxTileEmber">#C9553F</item>
+        <item name="nxTileGreen">#3E8E6B</item>
+        <item name="nxBentoInk">#223A5E</item>
+        <item name="nxBentoOnInk">#F3F8FD</item>
+        <item name="nxBentoInkMuted">#9FC0E3</item>
+        <item name="nxBentoSky">#D0E1F2</item>
+        <item name="nxBentoOnSky">#1A2C47</item>
+        <item name="nxBentoMist">#E6EFF8</item>
+        <item name="nxLine">#DCE7F2</item>
+        <item name="nxOutline">#BFD2E6</item>
+        <item name="nxLogoMark">#9FC0E3</item>
+        <item name="nxDialTick">#4D79A8</item>
+        <item name="nxBgTop">#D7E7F6</item>
+        <item name="nxBgBottom">#F3F8FD</item>
+        <item name="nxGrid">#0F223A5E</item>
+        <item name="nxBrand">#4D79A8</item>
+        <item name="nxOnBrand">#FFFFFF</item>
+        <item name="nxStageTop">#F3F8FD</item>
+        <item name="nxStageBottom">#C6DBF0</item>
+        <item name="nxGlassTop">#B8FFFFFF</item>
+        <item name="nxGlass">#5CFFFFFF</item>
+        <item name="nxGlassEdge">#E0FFFFFF</item>
+        <item name="nxGlassField">#A6FFFFFF</item>
+    </style>
+
+    <!-- Midnight: black and gold -->
+    <style name="Theme.Nexora.Midnight" parent="Theme.Nexora.Base">
+        <item name="nxBg">#121110</item>
+        <item name="nxSurface">#1B1A18</item>
+        <item name="nxSurfaceHi">#22201E</item>
+        <item name="nxHighlight">#00FFFFFF</item>
+        <item name="nxShadow">#66000000</item>
+        <item name="nxShadowSoft">#33000000</item>
+        <item name="nxInsetTop">#24221F</item>
+        <item name="nxInsetBottom">#1B1A18</item>
+        <item name="nxText">#F3EFE8</item>
+        <item name="nxMuted">#9C958A</item>
+        <item name="nxAccent">#C9A96E</item>
+        <item name="nxOnAccent">#121110</item>
+        <item name="nxAccentSoft">#2E2A23</item>
+        <item name="nxDanger">#E0745A</item>
+        <item name="nxSuccess">#8DBF97</item>
+        <item name="nxWarning">#D9B26F</item>
+        <item name="nxHeroStart">#1E1C19</item>
+        <item name="nxHeroEnd">#1E1C19</item>
+        <item name="nxHeroBlobA">#00FFFFFF</item>
+        <item name="nxHeroBlobB">#00FFFFFF</item>
+        <item name="nxOnHero">#F3EFE8</item>
+        <item name="nxOnHeroMuted">#9C958A</item>
+        <item name="nxTileInk">#3A342A</item>
+        <item name="nxTileBlue">#4E6370</item>
+        <item name="nxTileEmber">#B5533B</item>
+        <item name="nxTileGreen">#4F7A5A</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">false</item>
+        <item name="nxBentoInk">#C9A96E</item>
+        <item name="nxBentoOnInk">#121110</item>
+        <item name="nxBentoInkMuted">#6B5733</item>
+        <item name="nxBentoSky">#222A23</item>
+        <item name="nxBentoOnSky">#F3EFE8</item>
+        <item name="nxBentoMist">#1F1D1A</item>
+        <item name="nxLine">#2B2926</item>
+        <item name="nxOutline">#3D3934</item>
+        <item name="nxLogoMark">#121110</item>
+        <item name="nxDialTick">#C9A96E</item>
+        <item name="nxBgTop">#1E1C19</item>
+        <item name="nxBgBottom">#121110</item>
+        <item name="nxGrid">#14C9A96E</item>
+        <item name="nxBrand">#C9A96E</item>
+        <item name="nxOnBrand">#121110</item>
+        <item name="nxStageTop">#2A2723</item>
+        <item name="nxStageBottom">#1B1A18</item>
+        <item name="nxGlassTop">#2BFFFFFF</item>
+        <item name="nxGlass">#12FFFFFF</item>
+        <item name="nxGlassEdge">#47FFE9C0</item>
+        <item name="nxGlassField">#1FFFFFFF</item>
+    </style>
+
+
+    <!-- Shapes -->
+    <style name="Nx.Shape.Small" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+    <style name="Nx.Shape.Medium" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+    <style name="Nx.Shape.Large" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">28dp</item>
+    </style>
+
+    <!-- Segmented toggle buttons (All / Present / Absent etc.) -->
+    <style name="Nx.ToggleButton" parent="Widget.MaterialComponents.Button.OutlinedButton">
+        <item name="strokeColor">?attr/nxLine</item>
+        <item name="strokeWidth">1.5dp</item>
+        <item name="android:textColor">@color/nx_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="backgroundTint">@color/toggle_bg</item>
+    </style>
+
+    <!-- Rounded filled text fields -->
+    <style name="Nx.TextInput" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <item name="boxBackgroundColor">?attr/nxSurface</item>
+        <item name="boxCornerRadiusTopStart">18dp</item>
+        <item name="boxCornerRadiusTopEnd">18dp</item>
+        <item name="boxCornerRadiusBottomStart">18dp</item>
+        <item name="boxCornerRadiusBottomEnd">18dp</item>
+        <item name="boxStrokeWidth">0dp</item>
+        <item name="boxStrokeWidthFocused">0dp</item>
+        <item name="hintTextColor">?attr/nxTileBlue</item>
+    </style>
+
+    <!-- Smooth screen-to-screen motion -->
+    <style name="Nx.WindowAnimation" parent="@android:style/Animation.Activity">
+        <item name="android:activityOpenEnterAnimation">@anim/screen_open_enter</item>
+        <item name="android:activityOpenExitAnimation">@anim/screen_open_exit</item>
+        <item name="android:activityCloseEnterAnimation">@anim/screen_close_enter</item>
+        <item name="android:activityCloseExitAnimation">@anim/screen_close_exit</item>
+    </style>
+
+    <!-- Bottom bar labels: same size selected or not, small enough for 5 tabs -->
+    <style name="Nx.NavLabel" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <style name="Text.Nx.Title" parent="">
+        <item name="android:textColor">?attr/nxText</item>
+        <item name="android:textSize">30sp</item>
+        <item name="android:fontFamily">@font/quicksand_bold</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+    <style name="Text.Nx.Overline" parent="">
+        <item name="android:textColor">?attr/nxMuted</item>
+        <item name="android:textSize">11.5sp</item>
+        <item name="android:fontFamily">@font/quicksand_bold</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="Text.Nx.Section" parent="">
+        <item name="android:textColor">?attr/nxMuted</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+    <!-- See-through fields for the sign-in page -->
+    <style name="Nx.TextInput.Glass">
+        <item name="boxBackgroundColor">?attr/nxGlassField</item>
+    </style>
+    <style name="Button.Nx" parent="">
+        <item name="android:background">@drawable/neu_button</item>
+        <item name="android:textColor">?attr/nxText</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:fontFamily">@font/quicksand_bold</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:stateListAnimator">@animator/press_scale</item>
+    </style>
+    <style name="Button.Nx.Primary">
+        <item name="android:background">@drawable/neu_button_primary</item>
+        <item name="android:textColor">?attr/nxOnAccent</item>
+    </style>
+</resources>

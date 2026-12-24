@@ -1,0 +1,4 @@
+Download google-services.json from your Firebase project
+(Project settings > Your apps > Android app with package name com.nexora.app)
+and put it in THIS folder (android-firebase/app/), next to build.gradle.
+The app will not build without it.

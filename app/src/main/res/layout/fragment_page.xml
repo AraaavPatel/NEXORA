@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/swipe"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="@dimen/nx_nav_space">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Gradient banner with date, page name and the user's initials -->
+            <LinearLayout
+                android:id="@+id/hero"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/hero_bg"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/nx_hero_pad"
+                android:paddingTop="@dimen/nx_hero_top"
+                android:paddingEnd="@dimen/nx_hero_pad"
+                android:paddingBottom="30dp">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <!-- Glass date pill with a green dot (like "Active now") -->
+                    <TextView
+                        android:id="@+id/heroDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/hero_chip"
+                        android:drawableStart="@drawable/status_dot"
+                        android:drawablePadding="7dp"
+                        android:fontFamily="@font/quicksand_bold"
+                        android:gravity="center_vertical"
+                        android:letterSpacing="0.08"
+                        android:paddingStart="11dp"
+                        android:paddingTop="5dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="5dp"
+                        android:textColor="?attr/nxOnHero"
+                        android:textSize="11sp" />
+
+                    <TextView
+                        android:id="@+id/overline"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:textColor="?attr/nxOnHeroMuted"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/pageTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:letterSpacing="-0.02"
+                        android:textColor="?attr/nxOnHero"
+                        android:textSize="@dimen/nx_title_size"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Mini Nexo peeking in the header: tap it for a giggle -->
+                <com.nexora.app.ui.views.MascotView
+                    android:id="@+id/heroNexo"
+                    android:layout_width="74dp"
+                    android:layout_height="68dp"
+                    android:layout_marginStart="6dp" />
+
+                <TextView
+                    android:id="@+id/avatar"
+                    android:layout_width="@dimen/nx_avatar"
+                    android:layout_height="@dimen/nx_avatar"
+                    android:layout_marginStart="12dp"
+                    android:gravity="center"
+                    android:textColor="?attr/nxOnHero"
+                    android:fontFamily="@font/quicksand_bold"
+                    android:textSize="17sp" />
+            </LinearLayout>
+
+            <!-- Content sheet slides up over the banner -->
+            <LinearLayout
+                android:id="@+id/body"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-20dp"
+                android:background="@drawable/sheet_bg"
+                android:orientation="vertical"
+                android:paddingStart="@dimen/nx_page_pad"
+                android:paddingTop="22dp"
+                android:paddingEnd="@dimen/nx_page_pad"
+                android:paddingBottom="28dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
